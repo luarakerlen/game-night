@@ -259,6 +259,168 @@ a:hover {
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
+/* Seção de Preços */
+.pricing {
+    padding: 5rem 0;
+    background-color: var(--light-gray);
+}
+
+.pricing h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 3rem;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.pricing-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.pricing-card.highlight-lote {
+    border: 2px solid var(--primary-color);
+    transform: scale(1.02);
+}
+
+.pricing-card.highlight-lote .pricing-header {
+    position: relative;
+}
+
+.pricing-card.highlight-lote .pricing-tag {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background-color: #ff4757;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transform: rotate(10deg);
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: rotate(10deg) scale(1); }
+    50% { transform: rotate(10deg) scale(1.05); }
+    100% { transform: rotate(10deg) scale(1); }
+}
+
+.pricing-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.pricing-header h3 {
+    font-size: 1.5rem;
+    color: var(--dark-blue);
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 1rem 0;
+}
+
+.price::before {
+    content: 'R$ ';
+    font-size: 1.2rem;
+    vertical-align: top;
+}
+
+.pricing-features {
+    margin: 2rem 0;
+}
+
+.pricing-features p {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.pricing-features p::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.pricing-card .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 1.5rem;
+}
+
+.pricing-card .btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), #ff6b9e);
+    color: white;
+    border: none;
+}
+
+.pricing-card .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(230, 57, 125, 0.4);
+}
+
+.pricing-card .btn-secondary {
+    background: white;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.pricing-card .btn-secondary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(230, 57, 125, 0.2);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .pricing-card {
+        margin-bottom: 2rem;
+    }
+    
+    .pricing-card.highlight-lote {
+        transform: none;
+    }
+}
+
 /* Ajustes para mobile */
 @media (max-width: 768px) {
     .faq-question {
