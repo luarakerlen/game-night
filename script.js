@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Atualiza o texto do contador de vagas restantes
     function updateRemainingSpots() {
         const totalSpots = 40;
-        const spotsTaken = 25; // Exemplo - substitua pelo valor real
+        const spotsTaken = 30; // Exemplo - substitua pelo valor real
         const remainingSpots = totalSpots - spotsTaken;
         
         const spotsElements = document.querySelectorAll('.warning');
