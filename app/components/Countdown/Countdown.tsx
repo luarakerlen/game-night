@@ -19,7 +19,7 @@ const Countdown = () => {
   });
 
   useEffect(() => {
-    const eventDate = new Date('2025-02-07T18:30:00-03:00');
+    const eventDate = new Date('2026-02-07T18:30:00-03:00');
 
     const calculateTimeLeft = () => {
       const difference = eventDate.getTime() - new Date().getTime();

@@ -23,7 +23,7 @@ const EventInfo = () => {
 	];
 
 	return (
-		<section className={styles.eventInfo}>
+		<section id="event-info" className={styles.eventInfo}>
 			<div className={styles.backgroundTexture}></div>
 			<div className={styles.container}>
 				<div className={styles.header}>

@@ -9,6 +9,7 @@ const Tickets = () => {
 			type: 'Individual',
 			price: 'R$ 30,00',
 			description: 'Por detetive',
+			salesUntil: '03 de fevereiro',
 			features: [
 				{
 					text: 'Acesso completo à investigação',
@@ -28,7 +29,8 @@ const Tickets = () => {
 		{
 			type: 'Equipe',
 			price: 'R$ 25,00',
-			description: 'Por detetive (a partir de 3 pessoas)',
+			description: <span>Por detetive<br/>(a partir de 3 pessoas)</span>,
+			salesUntil: '03 de fevereiro',
 			features: [
 				{
 					text: 'Acesso completo à investigação',
@@ -49,6 +51,7 @@ const Tickets = () => {
 			type: 'Simples',
 			price: 'R$ 20,00',
 			description: 'Por pessoa',
+			salesUntil: '07 de fevereiro',
 			features: [
 				{
 					text: 'Acesso ao ambiente do evento',
@@ -74,7 +77,7 @@ const Tickets = () => {
 	};
 
 	return (
-		<section className={styles.tickets}>
+		<section id="event-details" className={styles.tickets}>
 			<div className={styles.backgroundTexture}></div>
 			<div className={styles.container}>
 				<div className={styles.header}>
@@ -97,7 +100,7 @@ const Tickets = () => {
 					</div>
 				</div>
 
-				<div className={styles.ticketsHeader}>
+				<div id="tickets" className={styles.ticketsHeader}>
 					<h2 className={styles.title}>Ingressos</h2>
 					<div className={styles.decorationLine}></div>
 				</div>
@@ -120,6 +123,9 @@ const Tickets = () => {
 									<p className={styles.ticketDescription}>
 										{ticket.description}
 									</p>
+									<div className={styles.salesUntil}>
+										Vendas até: {ticket.salesUntil}
+									</div>
 								</div>
 
 								<ul className={styles.featuresList}>

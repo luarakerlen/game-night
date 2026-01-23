@@ -273,6 +273,19 @@
 	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
+.salesUntil {
+	color: #9f1615;
+	font-size: 0.8rem;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	margin-top: 0.5rem;
+	padding: 0.3rem 0.6rem;
+	background: rgba(159, 22, 21, 0.2);
+	border-radius: 4px;
+	display: inline-block;
+}
+
 .featuresList {
 	list-style: none;
 	padding: 0;
