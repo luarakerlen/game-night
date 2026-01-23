@@ -47,7 +47,7 @@ const Countdown = () => {
 
   return (
     <div className={styles.countdown}>
-      <h3 className={styles.title}>Faltam para o evento:</h3>
+      <h3 className={`${styles.title} ${styles.titleTop}`}>Faltam</h3>
       <div className={styles.timeBlocks}>
         <div className={styles.timeBlock}>
           <span className={styles.number}>{String(timeLeft.days).padStart(2, '0')}</span>
@@ -66,6 +66,7 @@ const Countdown = () => {
           <span className={styles.label}>Segundos</span>
         </div>
       </div>
+      <h3 className={`${styles.title} ${styles.titleBottom}`}>para o evento</h3>
     </div>
   );
 };

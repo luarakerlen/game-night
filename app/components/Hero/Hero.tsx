@@ -1,5 +1,6 @@
 'use client';
 
+import { SymplaButton, WhatsappButton } from '../Buttons/Buttons';
 import Image from 'next/image';
 import Countdown from '../Countdown/Countdown';
 import styles from './Hero.module.css';
@@ -35,18 +36,8 @@ const Hero = () => {
 				</div>
 
 				<div className={styles.buttonsContainer}>
-					<button
-						onClick={handleSymplaClick}
-						className={`${styles.button} ${styles.symplaButton}`}
-					>
-						Comprar no Sympla
-					</button>
-					<button
-						onClick={handleWhatsAppClick}
-						className={`${styles.button} ${styles.whatsappButton}`}
-					>
-						Comprar via WhatsApp (Sem taxa)
-					</button>
+					<SymplaButton />
+					<WhatsappButton />
 				</div>
 
 				<Countdown />

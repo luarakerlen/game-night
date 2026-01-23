@@ -7,9 +7,16 @@
   font-family: 'Courier New', monospace;
   color: #9F1615;
   font-size: 1.5rem;
-  margin-bottom: 1rem;
   text-transform: uppercase;
   letter-spacing: 2px;
+}
+
+.titleTop {
+  margin-bottom: 1rem;
+}
+
+.titleBottom {
+  margin-top: 1rem;
 }
 
 .timeBlocks {
