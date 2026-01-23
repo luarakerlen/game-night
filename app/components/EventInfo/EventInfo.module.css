@@ -1,0 +1,211 @@
+.eventInfo {
+  position: relative;
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  overflow: hidden;
+}
+
+.backgroundTexture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #A48666;
+  opacity: 0.1;
+  background-image: 
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 15px,
+      rgba(159, 22, 21, 0.05) 15px,
+      rgba(159, 22, 21, 0.05) 30px
+    );
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-family: 'Courier New', monospace;
+  font-size: 2.5rem;
+  color: #9F1615;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+  position: relative;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.decorationLine {
+  width: 200px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #9F1615, transparent);
+  margin: 0 auto;
+  position: relative;
+}
+
+.decorationLine::before,
+.decorationLine::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #9F1615;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.decorationLine::before {
+  left: -5px;
+}
+
+.decorationLine::after {
+  right: -5px;
+}
+
+.stepsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.stepCard {
+  background: rgba(164, 134, 102, 0.9);
+  border: 2px solid #9F1615;
+  padding: 2rem;
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stepCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.stepNumber {
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  background: #9F1615;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier New', monospace;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: 3px solid #A48666;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.stepContent {
+  margin-top: 1rem;
+}
+
+.stepTitle {
+  font-family: 'Courier New', monospace;
+  font-size: 1.3rem;
+  color: #9F1615;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stepDescription {
+  color: #fff;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.pin {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 30px;
+  height: 30px;
+}
+
+.pinHead {
+  width: 12px;
+  height: 12px;
+  background: #9F1615;
+  border-radius: 50%;
+  border: 2px solid #A48666;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.pinLine {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #9F1615;
+  border-radius: 50%;
+  transform: rotate(-15deg);
+}
+
+.callToAction {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(159, 22, 21, 0.1);
+  border: 2px dashed #9F1615;
+  border-radius: 8px;
+  margin-top: 2rem;
+}
+
+.ctaText {
+  font-family: 'Courier New', monospace;
+  font-size: 1.2rem;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .eventInfo {
+    padding: 3rem 1rem;
+  }
+  
+  .title {
+    font-size: 1.8rem;
+  }
+  
+  .stepsContainer {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .stepCard {
+    padding: 1.5rem;
+  }
+  
+  .stepTitle {
+    font-size: 1.1rem;
+  }
+  
+  .ctaText {
+    font-size: 1rem;
+  }
+}
