@@ -18,10 +18,10 @@ export const SymplaButton = () => {
 	);
 };
 
-export const WhatsappButton = ({ ticketType }: { ticketType: string }) => {
+export const WhatsappButton = ({ ticketType }: { ticketType?: string }) => {
 	const handleWhatsAppClick = () => {
 		const message = encodeURIComponent(
-			`Olá! Gostaria de comprar ingressos do tipo ${ticketType} para o Espírito Lúdico Game Night - Investigação pelo Pix.`,
+			`Olá! Gostaria de comprar ingressos ${ticketType ? `do tipo ${ticketType}` : ''} para o Espírito Lúdico Game Night - Investigação pelo Pix.`,
 		);
 		window.open(`https://wa.me/5527995240773?text=${message}`, '_blank');
 	};
