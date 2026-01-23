@@ -40,9 +40,6 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='pt-BR'>
-			<head>
-				<base href='/game-night/' />
-			</head>
 			<body>{children}</body>
 		</html>
 	);
