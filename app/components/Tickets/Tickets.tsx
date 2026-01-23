@@ -10,9 +10,18 @@ const Tickets = () => {
 			price: 'R$ 30,00',
 			description: 'Por detetive',
 			features: [
-				'Acesso completo à investigação',
-				'Direito a todos os jogos de tabuleiro',
-				'Participação no sorteio de brindes',
+				{
+					text: 'Acesso completo à investigação',
+					hasAccess: true,
+				},
+				{
+					text: 'Acesso a todos os jogos de tabuleiro disponíveis',
+					hasAccess: true,
+				},
+				{
+					text: 'Não possui valor promocional',
+					hasAccess: false,
+				},
 			],
 			popular: false,
 		},
@@ -21,10 +30,18 @@ const Tickets = () => {
 			price: 'R$ 25,00',
 			description: 'Por detetive (a partir de 3 pessoas)',
 			features: [
-				'Acesso completo à investigação',
-				'Direito a todos os jogos de tabuleiro',
-				'Participação no sorteio de brindes',
-				'Desconto especial para equipes',
+				{
+					text: 'Acesso completo à investigação',
+					hasAccess: true,
+				},
+				{
+					text: 'Acesso a todos os jogos de tabuleiro disponíveis',
+					hasAccess: true,
+				},
+				{
+					text: 'Valor promocional para equipes',
+					hasAccess: true,
+				},
 			],
 			popular: true,
 		},
@@ -33,9 +50,18 @@ const Tickets = () => {
 			price: 'R$ 20,00',
 			description: 'Por pessoa',
 			features: [
-				'Direito a todos os jogos de tabuleiro disponíveis',
-				'Não participa da investigação',
-				'Acesso ao ambiente do evento',
+				{
+					text: 'Acesso ao ambiente do evento',
+					hasAccess: true,
+				},
+				{
+					text: 'Acesso a todos os jogos de tabuleiro disponíveis',
+					hasAccess: true,
+				},
+				{
+					text: 'Não participa da investigação',
+					hasAccess: false,
+				},
 			],
 			popular: false,
 		},
@@ -80,7 +106,7 @@ const Tickets = () => {
 					{ticketTypes.map((ticket, index) => (
 						<div key={index} className={styles.ticketCard}>
 							{ticket.popular && (
-								<div className={styles.popularBadge}>Mais Popular</div>
+								<div className={styles.popularBadge}>Melhor Escolha</div>
 							)}
 
 							<div
@@ -99,15 +125,17 @@ const Tickets = () => {
 								<ul className={styles.featuresList}>
 									{ticket.features.map((feature, featureIndex) => (
 										<li key={featureIndex} className={styles.feature}>
-											<span className={styles.checkmark}>✓</span>
-											{feature}
+											<span className={styles.checkmark}>
+												{feature.hasAccess ? '✓' : '✗'}
+											</span>
+											{feature.text}
 										</li>
 									))}
 								</ul>
 
 								<div className={styles.ticketButtons}>
 									<SymplaButton />
-									<WhatsappButton />
+									<WhatsappButton ticketType={ticket.type} />
 								</div>
 							</div>
 						</div>

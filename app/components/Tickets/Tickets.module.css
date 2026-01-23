@@ -227,7 +227,8 @@
 	color: white;
 	padding: 0.5rem 1rem;
 	font-family: 'Courier New', monospace;
-	font-size: 0.8rem;
+	font-size: 0.9rem;
+	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 1px;
 	border-radius: 20px;
@@ -291,8 +292,8 @@
 .checkmark {
 	color: #9f1615;
 	font-weight: bold;
-	margin-right: 0.8rem;
-	font-size: 1.2rem;
+	margin-right: 0.3rem;
+	font-size: 1.5rem;
 	min-width: 20px;
 }
 
