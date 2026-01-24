@@ -44,6 +44,7 @@ export default function CookieBanner() {
 					padding: '8px 12px',
 					borderRadius: '4px',
 					cursor: 'pointer',
+					border: 'none',
 				}}
 			>
 				Aceitar
