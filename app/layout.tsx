@@ -62,9 +62,7 @@ export default function RootLayout({
 					window.dataLayer = window.dataLayer || [];
 					function gtag(){dataLayer.push(arguments);}
 					gtag('js', new Date());
-					gtag('config', 'G-XQTWHTP1BE', {
-						debug_mode: true,
-					});
+					gtag('config', 'G-XQTWHTP1BE');
 					`}
 				</Script>
 			</head>
