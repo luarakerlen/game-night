@@ -1,5 +1,5 @@
-import Script from 'next/script';
 import type { Metadata } from 'next';
+import GoogleAnalytics from './components/GoogleAnalytics/GoogleAnalytics';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -51,22 +51,10 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='pt-BR'>
-			<head>
-				<Script
-					async
-					src='https://www.googletagmanager.com/gtag/js?id=G-XQTWHTP1BE'
-					strategy='afterInteractive'
-				/>
-				<Script id='google-analytics' strategy='afterInteractive'>
-					{`
-					window.dataLayer = window.dataLayer || [];
-					function gtag(){dataLayer.push(arguments);}
-					gtag('js', new Date());
-					gtag('config', 'G-XQTWHTP1BE');
-					`}
-				</Script>
-			</head>
-			<body>{children}</body>
+			<body>
+				<GoogleAnalytics />
+				{children}
+			</body>
 		</html>
 	);
 }
