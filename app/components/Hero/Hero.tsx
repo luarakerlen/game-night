@@ -4,6 +4,7 @@ import { SymplaButton, WhatsappButton } from '../Buttons/Buttons';
 import Image from 'next/image';
 import Countdown from '../Countdown/Countdown';
 import styles from './Hero.module.css';
+import { AnalyticsLabel } from '../../lib/analytics/labels';
 
 const Hero = () => {
 	return (
@@ -22,8 +23,8 @@ const Hero = () => {
 				</div>
 
 				<div className={styles.buttonsContainer}>
-					<SymplaButton />
-					<WhatsappButton />
+					<SymplaButton label={AnalyticsLabel.BOTAO_SYMPLA_HERO} />
+					<WhatsappButton label={AnalyticsLabel.BOTAO_WHATSAPP_HERO} />
 				</div>
 
 				<Countdown />

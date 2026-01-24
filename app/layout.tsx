@@ -1,14 +1,24 @@
 import type { Metadata } from 'next';
+import GoogleAnalytics from './components/GoogleAnalytics/GoogleAnalytics';
 import './globals.css';
 
 export const metadata: Metadata = {
 	title: 'Espírito Lúdico Game Night - Investigação',
-	description: 'Participe da Espírito Lúdico Game Night - Investigação! Uma noite de mistério, jogos de tabuleiro e muita diversão. Reúna sua equipe e venha desvendar este caso intrigante.',
-	keywords: ['Espírito Lúdico', 'Game Night', 'Investigação', 'Jogos de Tabuleiro', 'Evento', 'Mistério'],
+	description:
+		'Participe da Espírito Lúdico Game Night - Investigação! Uma noite de mistério, jogos de tabuleiro e muita diversão. Reúna sua equipe e venha desvendar este caso intrigante.',
+	keywords: [
+		'Espírito Lúdico',
+		'Game Night',
+		'Investigação',
+		'Jogos de Tabuleiro',
+		'Evento',
+		'Mistério',
+	],
 	metadataBase: new URL('https://espiritoludico-gamenight.vercel.app'),
 	openGraph: {
 		title: 'Espírito Lúdico Game Night - Investigação',
-		description: 'Uma noite de mistério e investigação. Reúna sua equipe e venha desvendar este caso! 7 de fevereiro, 18h30.',
+		description:
+			'Uma noite de mistério e investigação. Reúna sua equipe e venha desvendar este caso! 7 de fevereiro, 18h30.',
 		images: [
 			{
 				url: '/artes-investicacao/arte-principal.png',
@@ -25,7 +35,8 @@ export const metadata: Metadata = {
 	twitter: {
 		card: 'summary_large_image',
 		title: 'Espírito Lúdico Game Night - Investigação',
-		description: 'Uma noite de mistério e investigação. Reúna sua equipe e venha desvendar este caso!',
+		description:
+			'Uma noite de mistério e investigação. Reúna sua equipe e venha desvendar este caso!',
 		images: ['/artes-investicacao/arte-principal.png'],
 	},
 	icons: {
@@ -40,7 +51,10 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='pt-BR'>
-			<body>{children}</body>
+			<body>
+				<GoogleAnalytics />
+				{children}
+			</body>
 		</html>
 	);
 }

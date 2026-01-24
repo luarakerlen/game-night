@@ -1,7 +1,15 @@
+import { trackEvent } from '../../lib/analytics';
+import { AnalyticsCategory } from '../../lib/analytics/categories';
+import { AnalyticsEvent } from '../../lib/analytics/events';
 import styles from './Buttons.module.css';
 
-export const SymplaButton = () => {
+interface ButtonProps {
+	label: string;
+}
+
+export const SymplaButton = ({ label }: ButtonProps) => {
 	const handleSymplaClick = () => {
+		trackEvent(AnalyticsEvent.CLICK_SYMPLA, AnalyticsCategory.COMPRA, label);
 		window.open(
 			'https://www.sympla.com.br/evento/espirito-ludico-gamenight-investigacao/3286120',
 			'_blank',
@@ -18,8 +26,13 @@ export const SymplaButton = () => {
 	);
 };
 
-export const WhatsappButton = ({ ticketType }: { ticketType?: string }) => {
+interface WhatsappButtonProps extends ButtonProps {
+	ticketType?: string;
+}
+
+export const WhatsappButton = ({ ticketType, label }: WhatsappButtonProps) => {
 	const handleWhatsAppClick = () => {
+		trackEvent(AnalyticsEvent.CLICK_WHATSAPP, AnalyticsCategory.COMPRA, label);
 		const message = encodeURIComponent(
 			`Olá! Gostaria de comprar ingressos ${ticketType ? `do tipo ${ticketType}` : ''} para o Espírito Lúdico Game Night - Investigação pelo Pix.`,
 		);
