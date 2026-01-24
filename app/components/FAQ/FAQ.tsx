@@ -77,6 +77,7 @@ const FAQ = () => {
 							<div
 								id={`answer-${index}`}
 								className={styles.answer}
+								role="region"
 								style={{
 									maxHeight: activeIndex === index ? '300px' : '0',
 									opacity: activeIndex === index ? 1 : 0,
