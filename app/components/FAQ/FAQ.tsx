@@ -69,7 +69,7 @@ const FAQ = () => {
 								aria-controls={`answer-${index}`}
 							>
 								<span className={styles.questionText}>{item.question}</span>
-								<span className={styles.icon}>
+								<span className={styles.icon} aria-hidden="true">
 									{activeIndex === index ? '−' : '+'}
 								</span>
 							</button>
