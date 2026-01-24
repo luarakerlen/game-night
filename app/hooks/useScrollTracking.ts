@@ -26,7 +26,7 @@ export function useScrollTracking(category: AnalyticsCategory, label: string) {
 			}
 		}
 
-		window.addEventListener('scroll', onScroll);
+		window.addEventListener('scroll', onScroll, { passive: true });
 		return () => window.removeEventListener('scroll', onScroll);
 	}, [category, label]);
 }
