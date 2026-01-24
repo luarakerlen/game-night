@@ -79,7 +79,7 @@ const FAQ = () => {
 								className={styles.answer}
 								role="region"
 								style={{
-									maxHeight: activeIndex === index ? '300px' : '0',
+									maxHeight: activeIndex === index ? 'none' : '0',
 									opacity: activeIndex === index ? 1 : 0,
 								}}
 							>
