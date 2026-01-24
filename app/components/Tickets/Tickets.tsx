@@ -1,5 +1,6 @@
 'use client';
 
+import { AnalyticsLabel } from '../../lib/analytics/labels';
 import { SymplaButton, WhatsappButton } from '../Buttons/Buttons';
 import styles from './Tickets.module.css';
 
@@ -29,7 +30,13 @@ const Tickets = () => {
 		{
 			type: 'Equipe',
 			price: 'R$ 25,00',
-			description: <span>Por detetive<br/>(a partir de 3 pessoas)</span>,
+			description: (
+				<span>
+					Por detetive
+					<br />
+					(a partir de 3 pessoas)
+				</span>
+			),
 			salesUntil: '03 de fevereiro',
 			features: [
 				{
@@ -77,7 +84,7 @@ const Tickets = () => {
 	};
 
 	return (
-		<section id="event-details" className={styles.tickets}>
+		<section id='event-details' className={styles.tickets}>
 			<div className={styles.backgroundTexture}></div>
 			<div className={styles.container}>
 				<div className={styles.header}>
@@ -100,7 +107,7 @@ const Tickets = () => {
 					</div>
 				</div>
 
-				<div id="tickets" className={styles.ticketsHeader}>
+				<div id='tickets' className={styles.ticketsHeader}>
 					<h2 className={styles.title}>Ingressos</h2>
 					<div className={styles.decorationLine}></div>
 				</div>
@@ -140,8 +147,13 @@ const Tickets = () => {
 								</ul>
 
 								<div className={styles.ticketButtons}>
-									<SymplaButton />
-									<WhatsappButton ticketType={ticket.type} />
+									<SymplaButton
+										label={`${AnalyticsLabel.BOTAO_SYMPLA}_${ticket.type.toLowerCase()}`}
+									/>
+									<WhatsappButton
+										label={`${AnalyticsLabel.BOTAO_WHATSAPP}_${ticket.type.toLowerCase()}`}
+										ticketType={ticket.type}
+									/>
 								</div>
 							</div>
 						</div>
