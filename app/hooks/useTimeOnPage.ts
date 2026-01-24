@@ -9,22 +9,23 @@ export function useTimeOnPage(category: AnalyticsCategory, label: string) {
 	const sent60 = useRef(false);
 
 	useEffect(() => {
-		const start = Date.now();
-
-		const interval = setInterval(() => {
-			const seconds = (Date.now() - start) / 1000;
-
-			if (seconds >= 30 && !sent30.current) {
+		const timeout30 = setTimeout(() => {
+			if (!sent30.current) {
 				sent30.current = true;
 				trackEvent(AnalyticsEvent.TIME_30S, category, label);
 			}
+		}, 30000);
 
-			if (seconds >= 60 && !sent60.current) {
+		const timeout60 = setTimeout(() => {
+			if (!sent60.current) {
 				sent60.current = true;
 				trackEvent(AnalyticsEvent.TIME_60S, category, label);
 			}
-		}, 1000);
+		}, 60000);
 
-		return () => clearInterval(interval);
+		return () => {
+			clearTimeout(timeout30);
+			clearTimeout(timeout60);
+		};
 	}, [category, label]);
 }
