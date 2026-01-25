@@ -42,6 +42,11 @@ const FAQ = () => {
 			answer:
 				'Sim, o evento é adequado para todas as idades! No entanto, menores de 16 anos devem estar acompanhados de um responsável e terem sua autorização para jogar. O tema da investigação é criminal, então o responsável deve avaliar se isso não causará gatilhos.',
 		},
+		{
+			question: 'A partir de qual idade precisa de ingresso?',
+			answer:
+				'Crianças até 7 anos não precisam de ingresso. A partir de 8 anos, é necessário ingresso para participar do evento.',
+		},
 	];
 
 	const toggleQuestion = (index: number) => {
@@ -69,7 +74,7 @@ const FAQ = () => {
 								aria-controls={`answer-${index}`}
 							>
 								<span className={styles.questionText}>{item.question}</span>
-								<span className={styles.icon} aria-hidden="true">
+								<span className={styles.icon} aria-hidden='true'>
 									{activeIndex === index ? '−' : '+'}
 								</span>
 							</button>
@@ -77,7 +82,7 @@ const FAQ = () => {
 							<div
 								id={`answer-${index}`}
 								className={styles.answer}
-								role="region"
+								role='region'
 								style={{
 									maxHeight: activeIndex === index ? 'none' : '0',
 									opacity: activeIndex === index ? 1 : 0,

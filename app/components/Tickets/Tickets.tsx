@@ -80,7 +80,7 @@ const Tickets = () => {
 	const eventInfo = {
 		date: '7 de Fevereiro',
 		time: '18h30 às 22h',
-		location: "Pizzaria e Galeto's Bergz",
+		location: "Pizzaria e Galetos Berg'z",
 	};
 
 	return (
@@ -97,13 +97,21 @@ const Tickets = () => {
 						<div className={styles.icon}>📅</div>
 						<h3>Quando?</h3>
 						<p>{eventInfo.date}</p>
-						<p className={styles.time}>{eventInfo.time}</p>
+						<p className={styles.infoDetail}>{eventInfo.time}</p>
 					</div>
 
 					<div className={styles.detailCard}>
 						<div className={styles.icon}>📍</div>
 						<h3>Onde?</h3>
 						<p>{eventInfo.location}</p>
+						<a
+							href='https://maps.app.goo.gl/7pmy15VuanQq4ZwPA'
+							target='_blank'
+							rel='noopener noreferrer'
+							className={`${styles.infoDetail} ${styles.infoDetailLink}`}
+						>
+							Ver no Google Maps
+						</a>
 					</div>
 				</div>
 

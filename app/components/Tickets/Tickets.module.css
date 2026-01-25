@@ -146,9 +146,13 @@
 	font-weight: 600;
 }
 
-.time {
+.infoDetail {
 	font-weight: bold;
 	color: #9f1615 !important;
+}
+
+.infoDetailLink {
+	text-decoration: underline !important;
 }
 
 .ticketsHeader {
